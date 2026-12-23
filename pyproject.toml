@@ -7,7 +7,7 @@ dependencies = []
 
 [project.optional-dependencies]
 run = ["anthropic"]
-data = ["duckdb"]
+data = ["duckdb", "shapely"]
 dev = ["pytest", "ruff"]
 
 [tool.setuptools]

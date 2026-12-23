@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price change forecast</title>
+<meta name="description" content="Set a price for a bike-share e-bike and see which of 200 simulated members switch. Includes a forecast of the January 19, 2027 price cap, locked before the real numbers exist.">
+<style>
+.head{padding:8px 0 0}.head h1{margin:28px 0 12px}.head .lead{max-width:44em;margin:0}
+.room{margin:26px 0 0;border:1px solid var(--rule);border-radius:16px;background:var(--card);display:grid;grid-template-columns:292px minmax(0,1fr);overflow:hidden}
+.ctl{padding:22px 24px;border-right:1px solid var(--rule);display:grid;gap:18px;align-content:start}
+.ctl fieldset{border:0;margin:0;padding:0;min-width:0}
+.ctl legend,.ctl label{font:500 14px/1.4 var(--sans);padding:0;margin:0 0 6px;display:flex;justify-content:space-between;width:100%}
+.ctl output{font:400 14px/1.4 var(--mono)}
+.ctl input[type=range]{width:100%;min-height:28px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:20px;background:var(--paper)}
+.seg button{min-height:34px;padding:0 11px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 13px/1 var(--sans);flex:1 1 auto}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.out{padding:22px 24px;min-width:0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 18px}
+.nums b{display:block;font:300 36px/1 var(--serif);font-variant-numeric:tabular-nums}
+.nums span{display:block;font-size:13px;line-height:1.4;color:var(--ink-2);margin-top:6px}
+.people{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+.p{aspect-ratio:1;min-height:0;padding:0;border-radius:4px;border:1.5px solid var(--ink);background:var(--paper);display:block;width:100%}
+.p.ebike,.k.ebike{background:var(--green);border-color:var(--green)}
+.p.classic,.k.classic{background:var(--paper)}
+.p.transit,.k.transit{background:var(--ink)}
+.p.car,.k.car{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,var(--paper) 2px 5px)}
+.p.stay,.k.stay{border-style:dotted}
+.p.moved{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--green)}
+.p[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:3px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;font-size:13px;color:var(--ink-2)}
+.keys span{display:inline-flex;align-items:center;gap:7px}
+.k{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink);display:inline-block}
+.k.moved{border-color:transparent;box-shadow:0 0 0 1.5px var(--green)}
+.who{margin:16px 0 0;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);min-height:148px}
+.who q{display:block;font:300 20px/1.35 var(--serif);margin:0 0 8px;quotes:"\201C" "\201D"}
+.who p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2)}.who p+p{margin-top:4px;color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side pre{font-size:12px;margin:6px 0 0}
+.fig{border:1px solid var(--rule);border-radius:16px;background:var(--card);padding:20px 22px;margin:0 0 14px}
+.fig svg{width:100%;height:auto}.fig .wide{display:block}
+.fig text{font:400 13px var(--sans);fill:var(--ink)}.fig .m{fill:var(--ink-2)}.fig .big{font:300 20px var(--serif)}
+.fig .narrow{display:none}
+.lock{font:400 13px/1.6 var(--mono);color:var(--ink-2);overflow-wrap:anywhere}
+h2{scroll-margin-top:20px}
+@media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static;margin-top:48px}.room{grid-template-columns:minmax(0,1fr)}.ctl{border-right:0;border-bottom:1px solid var(--rule)}}
+@media (max-width:640px){.ctl,.out{padding:18px}.nums{gap:10px}.nums b{font-size:26px}.nums span{font-size:12px}.people{grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}.fig{padding:14px 12px}.fig .wide{display:none}.fig .narrow{display:block}}
+</style></head><body><main>
+<div class="head"><h1>Price change forecast</h1>
+<p class="lead">200 simulated bike-share members decide, trip by trip, whether an e-bike is worth the fee. Set a price and see who switches.</p></div>
+
+<section class="room" aria-label="Try a price">
+ <div class="ctl">
+  <fieldset><legend>Start from</legend><div class="seg" role="radiogroup" aria-label="Start from" id="preset"><button type="button" role="radio" data-v="2027">Jan 2027 price</button><button type="button" role="radio" data-v="2026">2026 price</button></div></fieldset>
+  <div><label for="rate">Fee per minute <output id="rate-o"></output></label><input type="range" id="rate" min="0.10" max="0.50" step="0.01"></div>
+  <div><label for="cap">Most a ride can cost <output id="cap-o"></output></label><input type="range" id="cap" min="1" max="10.25" step="0.05"></div>
+  <fieldset><legend>The cap covers</legend><div class="seg" role="radiogroup" aria-label="The cap covers" id="scope"><button type="button" role="radio" data-v="all">Every ride</button><button type="button" role="radio" data-v="cross">Manhattan crossings</button></div></fieldset>
+  <fieldset><legend>Show trips that take</legend><div class="seg" role="radiogroup" aria-label="Show trips that take" id="group"><button type="button" role="radio" data-v="0">Under 7 min</button><button type="button" role="radio" data-v="1">7 to 13.5</button><button type="button" role="radio" data-v="2">13.5 to 20</button><button type="button" role="radio" data-v="3">20 to 30</button><button type="button" role="radio" data-v="4">30 to 45</button></div></fieldset>
+ </div>
+ <div class="out">
+  <div class="nums" aria-live="polite"><div><b id="n-rides"></b><span id="t-rides"></span></div><div><b id="n-long"></b><span>e-bike rides on all trips over 13.5 minutes</span></div><div><b id="n-fees"></b><span>e-bike fees collected, all trips</span></div></div>
+  <div class="people" id="people" role="group" aria-label="200 simulated members"></div>
+  <div class="keys"><span><i class="k ebike"></i>E-bike</span><span><i class="k classic"></i>Classic bike</span><span><i class="k transit"></i>Subway or bus</span><span><i class="k car"></i>Car</span><span><i class="k stay"></i>Walk or stay</span><span><i class="k moved"></i>Switched from 2026</span></div>
+  <div class="who" id="who" aria-live="polite"></div>
+ </div>
+</section>
+
+<div class="layout"><div class="content">
+ <h2 id="forecast">The locked forecast</h2>
+ <p>On January 19, 2027, New York City's Citi Bike caps member e-bike rides of 45 minutes or less at $3.65. Until then the cap is $5.40 and covers only rides that enter or leave Manhattan. The cap starts to matter at 13.5 minutes, so the forecast is about rides longer than that.</p>
+ <div class="fig">__CHART__</div>
+ <p>The tuned riders take __LONG__ more e-bike rides on trips over 13.5 minutes (range __LONG_LO__ to __LONG_HI__). Of the trips that move to an e-bike, __FROM_TRANSIT__ of 100 come from the subway or bus and __FROM_CLASSIC__ from a classic bike. On those longer trips, e-bike rides per classic ride rise __GAP__ against short trips, which the cap does not touch (range __GAP_LO__ to __GAP_HI__).</p>
+ __LOCK__
+
+ <h2 id="tune">Tuned once, on a real price rise</h2>
+ <p>In July 2024 the member fee went from 20 to 24 cents a minute. The simulated riders were asked about real trips from the weeks before, and their answers were compared with what members did, less the same dates in 2023.</p>
+ <div class="fig">__JULY__</div>
+ <p>As first answered, the riders reacted about twice as hard as real members. One number, a strength of __STRENGTH__, scales their price response so it matches July 2024. The same number then goes into the January forecast. The reading it rests on is noisy: on ordinary dates with no price change, it moves by about __SWING__ either way, and the forecast range carries that through.</p>
+
+ <h2 id="wrong">What could make it wrong</h2>
+ <ul>
+ <li>The people are invented. The trips are real, but the public files say nothing about who rode, so ages, incomes and habits are assumptions.</li>
+ <li>One past price rise sets the strength, and a cut may not mirror a rise.</li>
+ <li>The riders assume both kinds of bike are at the dock. If more people want e-bikes than there are e-bikes, real rides will rise less.</li>
+ <li>Members on the reduced fare pay a lower rate and are not separated in the public files. The monthly free e-bike minutes end the same day.</li>
+ <li>A heavy snowstorm changes which trips people make. Comparing longer trips with short ones in the same weeks removes some of that, not all.</li>
+ </ul>
+
+ <h2 id="score">How it gets scored</h2>
+ <p>The trip files for January and February 2027 should be public by about mid March. The scoring script compares January 19 to February 28 with January 5 to 18, takes away the usual change between those dates, and reports the miss for the forecast, for "nothing changes", and for a rule of thumb that applies the July 2024 response per 1% of price to every trip. The result goes here whichever one is closest.</p>
+ <p>A rehearsal on 2026, when no price changed on January 19, picked "nothing changes", as it should.</p>
+</div>
+<aside class="side" aria-label="About this build">
+ <nav aria-label="On this page"><a href="#forecast">The locked forecast</a><a href="#tune">Tuned on a real price rise</a><a href="#wrong">What could make it wrong</a><a href="#score">How it gets scored</a></nav>
+ <div><h3>Data</h3><p>Trips are real, from Citi Bike's public trip files. The 320 riders are invented and answered by Claude (Opus 5.6) for __COST__ in total. They were never told the city's plan, the date or the operator. Not affiliated with Citi Bike or the city.</p></div>
+ <div><h3>Reading the squares</h3><p>Each square is one rider's pick for one trip of that length. The totals above weigh riders to match how often real members took each kind of trip.</p></div>
+ <div><h3>Run it yourself</h3><p>Python 3.11 or later, no packages.</p><pre>python3 scripts/make_forecast.py --check</pre></div>
+ <div><a class="pill" href="https://github.com/pg2342-hub/price-change-forecast">Code on GitHub</a></div>
+</aside></div>
+</main>
+<script>const D=__DATA__;</script>
+<script>__ENGINE__</script>
+<script>
+const $=s=>document.querySelector(s),NAMES={ebike:'an e-bike',classic:'a classic bike',transit:'the subway or bus',car:'a car',stay:'walking or staying put'};
+let S={rate:.27,cap:3.65,all:true,group:3,who:null};
+const pct=x=>{const r=Math.round(x*100);return (r>0?'+':r<0?'\u2212':'')+Math.abs(r)+'%'},usd=x=>'$'+x.toFixed(2);
+const sched=()=>({rate:S.rate,cap:S.cap>10?null:S.cap,all:S.all});
+function pick(c,s){const p=chance(c,s);let u=c.u;if(u<p)return'ebike';u=(u-p)/(1-p);for(const[i,k]of['classic','transit','car','stay'].entries()){if(u<c.o[i])return k;u-=c.o[i]}return'stay'}
+const seg=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>{const on=b.dataset.v===v;b.setAttribute('aria-checked',on);b.tabIndex=on||(!v&&b===b.parentNode.firstElementChild)?0:-1});
+const shown=()=>D.riders.map(r=>r.find(c=>c.g===S.group));
+function draw(){
+ const s=sched(),now=totals(s),was=totals(D.base);
+ $('#rate').value=S.rate;$('#cap').value=S.cap;$('#rate-o').textContent=Math.round(S.rate*100)+' cents';$('#cap-o').textContent=S.cap>10?'no cap':usd(S.cap);
+ const is=(q)=>s.rate===q.rate&&s.cap===q.cap&&s.all===q.all;seg('preset',is(D.base)?'2026':is(D.next)?'2027':'');seg('scope',S.all?'all':'cross');seg('group',String(S.group));
+ $('#n-rides').textContent=pct(now[S.group].ebike/was[S.group].ebike-1);
+ $('#t-rides').textContent='e-bike rides on trips '+['under 7','of 7 to 13.5','of 13.5 to 20','of 20 to 30','of 30 to 45'][S.group]+' minutes';
+ const L=t=>t[2].ebike+t[3].ebike+t[4].ebike,F=t=>t.reduce((a,x)=>a+x.fees,0);
+ $('#n-long').textContent=pct(L(now)/L(was)-1);$('#n-fees').textContent=pct(F(now)/F(was)-1);
+ const cs=shown();if(S.who===null){S.who=cs.findIndex(c=>pick(c,D.base)!=='ebike'&&pick(c,s)==='ebike');if(S.who<0)S.who=0}
+ [...$('#people').children].forEach((b,i)=>{const a=pick(cs[i],D.base),z=pick(cs[i],s);b.className='p '+z+(a!==z?' moved':'');b.setAttribute('aria-pressed',i===S.who);b.setAttribute('aria-label','Member '+(i+1)+': '+NAMES[z]+(a!==z?', switched from '+NAMES[a]:''))});
+ const c=cs[S.who],f0=fee(c.m,c.x,D.base),f1=fee(c.m,c.x,s),p0=chance(c,D.base),p1=chance(c,s);
+ $('#who').innerHTML='<q></q><p></p><p></p>';const w=$('#who').children;w[0].textContent=c.why;w[1].textContent=D.people[S.who]+' '+c.t;
+ w[2].textContent='Fee '+usd(f0)+' in 2026, '+usd(f1)+' at this price. Takes the e-bike '+Math.round(p0*100)+' times in 100, then '+Math.round(p1*100)+'.';
+}
+for(let i=0;i<D.riders.length;i++){const b=document.createElement('button');b.type='button';b.addEventListener('click',()=>{S.who=i;draw()});$('#people').append(b)}
+$('#rate').addEventListener('input',e=>{S.rate=+(+e.target.value).toFixed(2);draw()});
+$('#cap').addEventListener('input',e=>{S.cap=+(+e.target.value).toFixed(2);draw()});
+const on=(id,f)=>{const g=$('#'+id),bs=[...g.children];bs.forEach((b,i)=>{b.addEventListener('click',()=>{f(b.dataset.v);draw()});b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=bs[(i+d+bs.length)%bs.length];n.focus();n.click()}})})};
+on('preset',v=>{const q=v==='2026'?D.base:D.next;S.rate=q.rate;S.cap=q.cap;S.all=q.all});
+on('scope',v=>{S.all=v==='all'});on('group',v=>{S.group=+v;S.who=null});
+draw();
+</script></body></html>

@@ -22,9 +22,7 @@ from forecast.ask import OTHERS
 from forecast.prices import SCHEDULES, fee
 
 FILE = ROOT / "results/forecast.json"
-INPUTS = ("data/trips.json", "data/observed.json", "results/answers.json")
-# How far the July reading moves on ordinary dates. See scripts/normal_swing.py and the README.
-JULY_MARGIN = 0.04
+INPUTS = ("data/trips.json", "data/observed.json", "data/normal_swing.json", "results/answers.json")
 DRAWS = 200
 
 
@@ -55,6 +53,9 @@ def result(winter: m.Market, real: dict, strength: float) -> dict:
         "long_share_change": m.long_share(after, real) - m.long_share(before, real),
         "gap_change": m.average_change(before, after, m.LONG) - m.average_change(before, after, (0,)),
         "long_ebike_trips_change": long_after["ebike"] / long_before["ebike"] - 1,
+        "fees_change": math.fsum(after[g]["fees"] for g in after)
+        / math.fsum(before[g]["fees"] for g in before)
+        - 1,
         "moved_from": {k: long_before[k] - long_after[k] for k in OTHERS},
         "by_group": {
             str(g): {
@@ -95,6 +96,8 @@ def tidy(x):
         return round(x, 5)
     if isinstance(x, dict):
         return {k: tidy(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [tidy(v) for v in x]
     return x
 
 
@@ -102,6 +105,8 @@ def build() -> dict:
     riders = json.loads((ROOT / "data/trips.json").read_text())
     observed = json.loads((ROOT / "data/observed.json").read_text())
     saved = json.loads((ROOT / "results/answers.json").read_text())
+    # How far the July reading moves on ordinary dates, when no price changed.
+    margin = json.loads((ROOT / "data/normal_swing.json").read_text())["typical_swing"]
     real_s, real_w = observed["windows"]["summer"], observed["windows"]["winter"]
     s = m.choices(riders, saved["riders"], "summer")
     w = m.choices(riders, saved["riders"], "winter")
@@ -111,8 +116,8 @@ def build() -> dict:
     real = m.by_group(real_w)
     raw = m.average_change(summer.run(summer.base, 1), summer.run(SCHEDULES["july_2024"], 1))
     strength = m.set_strength(summer, july["net"])
-    weak = m.set_strength(summer, july["net"] + JULY_MARGIN)
-    strong = m.set_strength(summer, july["net"] - JULY_MARGIN)
+    weak = m.set_strength(summer, july["net"] + margin)
+    strong = m.set_strength(summer, july["net"] - margin)
     # How much the answer depends on which riders were drawn.
     rng = random.Random(20270119)
     names = sorted({c.rider for c in w})
@@ -131,12 +136,13 @@ def build() -> dict:
         "riders": {"summer": len({c.rider for c in s}), "winter": len(names)},
         "cost_usd": saved["cost_usd"],
         "inputs_sha256": {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in INPUTS},
-        "july_2024": {"real": july, "riders_untuned": raw, "margin": JULY_MARGIN},
+        "july_2024": {"real": july, "riders_untuned": raw, "margin": margin},
         "normal_january": normal_january(observed),
         "forecast": result(winter, real, strength),
         "low": result(winter, real, weak),
         "high": result(winter, real, strong),
         "untuned": result(winter, real, 1.0),
+        "shift": {str(g): winter.shift[g] for g in winter.shift},
         "rider_draw_90": {
             "long_share_change": [spread[0][edge], spread[0][-edge - 1]],
             "gap_change": [spread[1][edge], spread[1][-edge - 1]],

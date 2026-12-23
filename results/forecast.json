@@ -1,0 +1,247 @@
+{
+ "price_change": "2027-01-19",
+ "scored_on": "2027-01-19 to 2027-02-28, against 2027-01-05 to 2027-01-18",
+ "model": "claude-opus-5-6",
+ "riders": {
+  "summer": 120,
+  "winter": 200
+ },
+ "cost_usd": 3.41,
+ "inputs_sha256": {
+  "data/trips.json": "e67a7540a46af3153361343980ae446fdb300e5999d10e5500a2b7eb10499d6e",
+  "data/observed.json": "4774135680fa972a1e80d981e26fa32f112211edb8488a5c0dd0f19493ea8d54",
+  "data/normal_swing.json": "48f436800038d129c45d2b59675f02c236476833eaf035a9064f56efaa9242dd",
+  "results/answers.json": "ec53e2ce8ad9fae7205eded452eab63b77265ca51ca6d58938f3d203dcfe2f8e"
+ },
+ "july_2024": {
+  "real": {
+   "21": {
+    "2023": 0.02491,
+    "2024": -0.0708,
+    "net": -0.09571
+   },
+   "28": {
+    "2023": 0.05888,
+    "2024": -0.0129,
+    "net": -0.07178
+   },
+   "net": -0.08374
+  },
+  "riders_untuned": -0.16639,
+  "margin": 0.0636
+ },
+ "normal_january": {
+  "2024": {
+   "long_share": 0.00392,
+   "gap": -0.01453
+  },
+  "2025": {
+   "long_share": 0.0101,
+   "gap": 0.01129
+  },
+  "2026": {
+   "long_share": 0.00523,
+   "gap": -0.08795
+  },
+  "average": {
+   "long_share": 0.00642,
+   "gap": -0.03039
+  }
+ },
+ "forecast": {
+  "strength": 0.4994,
+  "long_share_before": 0.1992,
+  "long_share_after": 0.21148,
+  "long_share_change": 0.01228,
+  "gap_change": 0.25109,
+  "long_ebike_trips_change": 0.11247,
+  "fees_change": -0.06138,
+  "moved_from": {
+   "classic": 5446.16514,
+   "transit": 10920.81279,
+   "car": 1629.63971,
+   "stay": 788.14288
+  },
+  "by_group": {
+   "0": {
+    "ebike_share_before": 0.67203,
+    "ebike_share_after": 0.67203,
+    "ebike_trips_change": 0.0
+   },
+   "1": {
+    "ebike_share_before": 0.77079,
+    "ebike_share_after": 0.77079,
+    "ebike_trips_change": 0.0
+   },
+   "2": {
+    "ebike_share_before": 0.79644,
+    "ebike_share_after": 0.81918,
+    "ebike_trips_change": 0.05561
+   },
+   "3": {
+    "ebike_share_before": 0.80693,
+    "ebike_share_after": 0.86552,
+    "ebike_trips_change": 0.19254
+   },
+   "4": {
+    "ebike_share_before": 0.84458,
+    "ebike_share_after": 0.90871,
+    "ebike_trips_change": 0.3653
+   }
+  }
+ },
+ "low": {
+  "strength": 0.11943,
+  "long_share_before": 0.1992,
+  "long_share_after": 0.20212,
+  "long_share_change": 0.00292,
+  "gap_change": 0.05823,
+  "long_ebike_trips_change": 0.02639,
+  "fees_change": -0.08258,
+  "moved_from": {
+   "classic": 1289.54035,
+   "transit": 2546.13635,
+   "car": 387.45422,
+   "stay": 184.89312
+  },
+  "by_group": {
+   "0": {
+    "ebike_share_before": 0.67203,
+    "ebike_share_after": 0.67203,
+    "ebike_trips_change": 0.0
+   },
+   "1": {
+    "ebike_share_before": 0.77079,
+    "ebike_share_after": 0.77079,
+    "ebike_trips_change": 0.0
+   },
+   "2": {
+    "ebike_share_before": 0.79644,
+    "ebike_share_after": 0.80203,
+    "ebike_trips_change": 0.01347
+   },
+   "3": {
+    "ebike_share_before": 0.80693,
+    "ebike_share_after": 0.82205,
+    "ebike_trips_change": 0.04616
+   },
+   "4": {
+    "ebike_share_before": 0.84458,
+    "ebike_share_after": 0.86101,
+    "ebike_trips_change": 0.07727
+   }
+  }
+ },
+ "high": {
+  "strength": 0.8839,
+  "long_share_before": 0.1992,
+  "long_share_after": 0.22051,
+  "long_share_change": 0.02131,
+  "gap_change": 0.45498,
+  "long_ebike_trips_change": 0.1978,
+  "fees_change": -0.04035,
+  "moved_from": {
+   "classic": 9541.1041,
+   "transit": 19277.8283,
+   "car": 2829.7639,
+   "stay": 1387.41897
+  },
+  "by_group": {
+   "0": {
+    "ebike_share_before": 0.67203,
+    "ebike_share_after": 0.67203,
+    "ebike_trips_change": 0.0
+   },
+   "1": {
+    "ebike_share_before": 0.77079,
+    "ebike_share_after": 0.77079,
+    "ebike_trips_change": 0.0
+   },
+   "2": {
+    "ebike_share_before": 0.79644,
+    "ebike_share_after": 0.83538,
+    "ebike_trips_change": 0.0966
+   },
+   "3": {
+    "ebike_share_before": 0.80693,
+    "ebike_share_after": 0.90142,
+    "ebike_trips_change": 0.33069
+   },
+   "4": {
+    "ebike_share_before": 0.84458,
+    "ebike_share_after": 0.94524,
+    "ebike_trips_change": 0.68813
+   }
+  }
+ },
+ "untuned": {
+  "strength": 1.0,
+  "long_share_before": 0.1992,
+  "long_share_after": 0.22303,
+  "long_share_change": 0.02383,
+  "gap_change": 0.51739,
+  "long_ebike_trips_change": 0.22201,
+  "fees_change": -0.03439,
+  "moved_from": {
+   "classic": 10714.91669,
+   "transit": 21641.20508,
+   "car": 3164.78766,
+   "stay": 1558.04951
+  },
+  "by_group": {
+   "0": {
+    "ebike_share_before": 0.67203,
+    "ebike_share_after": 0.67203,
+    "ebike_trips_change": 0.0
+   },
+   "1": {
+    "ebike_share_before": 0.77079,
+    "ebike_share_after": 0.77079,
+    "ebike_trips_change": 0.0
+   },
+   "2": {
+    "ebike_share_before": 0.79644,
+    "ebike_share_after": 0.84002,
+    "ebike_trips_change": 0.10855
+   },
+   "3": {
+    "ebike_share_before": 0.80693,
+    "ebike_share_after": 0.91061,
+    "ebike_trips_change": 0.36882
+   },
+   "4": {
+    "ebike_share_before": 0.84458,
+    "ebike_share_after": 0.95354,
+    "ebike_trips_change": 0.78081
+   }
+  }
+ },
+ "shift": {
+  "0": 1.69964,
+  "1": 2.23095,
+  "2": 2.28627,
+  "3": 2.30708,
+  "4": 2.2567
+ },
+ "rider_draw_90": {
+  "long_share_change": [
+   0.01153,
+   0.01303
+  ],
+  "gap_change": [
+   0.23795,
+   0.26429
+  ]
+ },
+ "rules_of_thumb": {
+  "no_change": {
+   "long_share_change": 0.0,
+   "gap_change": 0.0
+  },
+  "same_response_per_percent": {
+   "elasticity": -0.4593,
+   "long_share_change": 0.00265,
+   "gap_change": 0.13153
+  }
+ }
+}

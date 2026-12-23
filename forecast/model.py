@@ -112,8 +112,8 @@ class Market:
         return solve(gap, -12, 12)
 
     def run(self, schedule: Schedule, strength: float) -> dict[int, dict[str, float]]:
-        """Trips by choice in each fee group, in real member trips."""
-        parts = {g: {k: [] for k in ("ebike", *OTHERS)} for g in self.real}
+        """Trips by choice in each fee group, in real member trips, and the e-bike fees they pay."""
+        parts = {g: {k: [] for k in ("ebike", *OTHERS, "fees")} for g in self.real}
         for c in self.riders:
             then = c.at(fee(c.minutes, c.crosses, self.base))
             now = c.at(fee(c.minutes, c.crosses, schedule))
@@ -121,6 +121,7 @@ class Market:
             p = sigmoid(then + self.shift[c.group] + strength * (now - then))
             w = self._weight(before, c.other[0])
             parts[c.group]["ebike"].append(w * p)
+            parts[c.group]["fees"].append(w * p * fee(c.minutes, c.crosses, schedule))
             for k, share in zip(OTHERS, c.other, strict=True):
                 parts[c.group][k].append(w * (1 - p) * share)
         out = {}
