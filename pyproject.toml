@@ -1,0 +1,20 @@
+[project]
+name = "price-change-forecast"
+version = "0.1.0"
+description = "Simulated bike-share riders forecast how a price change plays out, locked before the real numbers arrive"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+run = ["anthropic"]
+data = ["duckdb"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools]
+packages = ["forecast"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

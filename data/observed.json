@@ -1,0 +1,614 @@
+{
+ "windows": {
+  "summer": [
+   {
+    "group": 0,
+    "ebike": 605424,
+    "classic": 487769,
+    "ebike_long": 22491,
+    "ebike_to_45": 603462
+   },
+   {
+    "group": 1,
+    "ebike": 510687,
+    "classic": 202097,
+    "ebike_long": 84016,
+    "ebike_to_45": 509305
+   },
+   {
+    "group": 2,
+    "ebike": 227890,
+    "classic": 61784,
+    "ebike_long": 190564,
+    "ebike_to_45": 226723
+   },
+   {
+    "group": 3,
+    "ebike": 128026,
+    "classic": 26987,
+    "ebike_long": 125487,
+    "ebike_to_45": 125991
+   },
+   {
+    "group": 4,
+    "ebike": 38663,
+    "classic": 5229,
+    "ebike_long": 34586,
+    "ebike_to_45": 34646
+   }
+  ],
+  "winter": [
+   {
+    "group": 0,
+    "ebike": 566574,
+    "classic": 276499,
+    "ebike_long": 11927,
+    "ebike_to_45": 565892
+   },
+   {
+    "group": 1,
+    "ebike": 375494,
+    "classic": 111659,
+    "ebike_long": 57053,
+    "ebike_to_45": 374983
+   },
+   {
+    "group": 2,
+    "ebike": 111226,
+    "classic": 28428,
+    "ebike_long": 97425,
+    "ebike_to_45": 110869
+   },
+   {
+    "group": 3,
+    "ebike": 45043,
+    "classic": 10777,
+    "ebike_long": 44375,
+    "ebike_to_45": 44521
+   },
+   {
+    "group": 4,
+    "ebike": 10749,
+    "classic": 1978,
+    "ebike_long": 9489,
+    "ebike_to_45": 9513
+   }
+  ]
+ },
+ "july": {
+  "2023_21": {
+   "before": [
+    {
+     "group": 0,
+     "ebike": 333893,
+     "classic": 562061,
+     "ebike_long": 23962,
+     "ebike_to_45": 331330
+    },
+    {
+     "group": 1,
+     "ebike": 271464,
+     "classic": 258241,
+     "ebike_long": 53755,
+     "ebike_to_45": 269647
+    },
+    {
+     "group": 2,
+     "ebike": 121689,
+     "classic": 74798,
+     "ebike_long": 98342,
+     "ebike_to_45": 120363
+    },
+    {
+     "group": 3,
+     "ebike": 69449,
+     "classic": 30028,
+     "ebike_long": 67203,
+     "ebike_to_45": 67760
+    },
+    {
+     "group": 4,
+     "ebike": 22538,
+     "classic": 5485,
+     "ebike_long": 19872,
+     "ebike_to_45": 19958
+    }
+   ],
+   "after": [
+    {
+     "group": 0,
+     "ebike": 365844,
+     "classic": 612525,
+     "ebike_long": 22070,
+     "ebike_to_45": 363348
+    },
+    {
+     "group": 1,
+     "ebike": 306289,
+     "classic": 278725,
+     "ebike_long": 57327,
+     "ebike_to_45": 304465
+    },
+    {
+     "group": 2,
+     "ebike": 137812,
+     "classic": 80679,
+     "ebike_long": 111555,
+     "ebike_to_45": 136452
+    },
+    {
+     "group": 3,
+     "ebike": 79348,
+     "classic": 32531,
+     "ebike_long": 76898,
+     "ebike_to_45": 77562
+    },
+    {
+     "group": 4,
+     "ebike": 25665,
+     "classic": 6164,
+     "ebike_long": 22779,
+     "ebike_to_45": 22872
+    }
+   ]
+  },
+  "2023_28": {
+   "before": [
+    {
+     "group": 0,
+     "ebike": 442712,
+     "classic": 766554,
+     "ebike_long": 33373,
+     "ebike_to_45": 439198
+    },
+    {
+     "group": 1,
+     "ebike": 360446,
+     "classic": 358160,
+     "ebike_long": 72525,
+     "ebike_to_45": 358018
+    },
+    {
+     "group": 2,
+     "ebike": 162060,
+     "classic": 104926,
+     "ebike_long": 131363,
+     "ebike_to_45": 160309
+    },
+    {
+     "group": 3,
+     "ebike": 92624,
+     "classic": 42344,
+     "ebike_long": 89605,
+     "ebike_to_45": 90357
+    },
+    {
+     "group": 4,
+     "ebike": 30068,
+     "classic": 7691,
+     "ebike_long": 26506,
+     "ebike_to_45": 26628
+    }
+   ],
+   "after": [
+    {
+     "group": 0,
+     "ebike": 493606,
+     "classic": 829365,
+     "ebike_long": 30260,
+     "ebike_to_45": 490164
+    },
+    {
+     "group": 1,
+     "ebike": 416265,
+     "classic": 379268,
+     "ebike_long": 78778,
+     "ebike_to_45": 413757
+    },
+    {
+     "group": 2,
+     "ebike": 189289,
+     "classic": 111051,
+     "ebike_long": 153330,
+     "ebike_to_45": 187428
+    },
+    {
+     "group": 3,
+     "ebike": 109973,
+     "classic": 45697,
+     "ebike_long": 106576,
+     "ebike_to_45": 107492
+    },
+    {
+     "group": 4,
+     "ebike": 35665,
+     "classic": 8761,
+     "ebike_long": 31561,
+     "ebike_to_45": 31690
+    }
+   ]
+  },
+  "2024_21": {
+   "before": [
+    {
+     "group": 0,
+     "ebike": 605424,
+     "classic": 487769,
+     "ebike_long": 22491,
+     "ebike_to_45": 603462
+    },
+    {
+     "group": 1,
+     "ebike": 510687,
+     "classic": 202097,
+     "ebike_long": 84016,
+     "ebike_to_45": 509305
+    },
+    {
+     "group": 2,
+     "ebike": 227890,
+     "classic": 61784,
+     "ebike_long": 190564,
+     "ebike_to_45": 226723
+    },
+    {
+     "group": 3,
+     "ebike": 128026,
+     "classic": 26987,
+     "ebike_long": 125487,
+     "ebike_to_45": 125991
+    },
+    {
+     "group": 4,
+     "ebike": 38663,
+     "classic": 5229,
+     "ebike_long": 34586,
+     "ebike_to_45": 34646
+    }
+   ],
+   "after": [
+    {
+     "group": 0,
+     "ebike": 626638,
+     "classic": 548049,
+     "ebike_long": 21152,
+     "ebike_to_45": 624827
+    },
+    {
+     "group": 1,
+     "ebike": 536058,
+     "classic": 228174,
+     "ebike_long": 83841,
+     "ebike_to_45": 534803
+    },
+    {
+     "group": 2,
+     "ebike": 240254,
+     "classic": 68602,
+     "ebike_long": 200770,
+     "ebike_to_45": 239156
+    },
+    {
+     "group": 3,
+     "ebike": 139534,
+     "classic": 29778,
+     "ebike_long": 137041,
+     "ebike_to_45": 137566
+    },
+    {
+     "group": 4,
+     "ebike": 40987,
+     "classic": 6050,
+     "ebike_long": 36833,
+     "ebike_to_45": 36888
+    }
+   ]
+  },
+  "2024_28": {
+   "before": [
+    {
+     "group": 0,
+     "ebike": 812178,
+     "classic": 676313,
+     "ebike_long": 30378,
+     "ebike_to_45": 809526
+    },
+    {
+     "group": 1,
+     "ebike": 692647,
+     "classic": 284318,
+     "ebike_long": 114013,
+     "ebike_to_45": 690762
+    },
+    {
+     "group": 2,
+     "ebike": 311127,
+     "classic": 88056,
+     "ebike_long": 260146,
+     "ebike_to_45": 309522
+    },
+    {
+     "group": 3,
+     "ebike": 176183,
+     "classic": 38404,
+     "ebike_long": 172703,
+     "ebike_to_45": 173392
+    },
+    {
+     "group": 4,
+     "ebike": 53314,
+     "classic": 7432,
+     "ebike_long": 47602,
+     "ebike_to_45": 47691
+    }
+   ],
+   "after": [
+    {
+     "group": 0,
+     "ebike": 828554,
+     "classic": 705730,
+     "ebike_long": 27375,
+     "ebike_to_45": 826168
+    },
+    {
+     "group": 1,
+     "ebike": 702591,
+     "classic": 291532,
+     "ebike_long": 107961,
+     "ebike_to_45": 700960
+    },
+    {
+     "group": 2,
+     "ebike": 312200,
+     "classic": 88038,
+     "ebike_long": 260238,
+     "ebike_to_45": 310778
+    },
+    {
+     "group": 3,
+     "ebike": 179965,
+     "classic": 38148,
+     "ebike_long": 176778,
+     "ebike_to_45": 177466
+    },
+    {
+     "group": 4,
+     "ebike": 52708,
+     "classic": 7813,
+     "ebike_long": 47434,
+     "ebike_to_45": 47507
+    }
+   ]
+  }
+ },
+ "january": {
+  "2024": {
+   "before": [
+    {
+     "group": 0,
+     "ebike": 213164,
+     "classic": 167552,
+     "ebike_long": 4913,
+     "ebike_to_45": 212872
+    },
+    {
+     "group": 1,
+     "ebike": 150419,
+     "classic": 65202,
+     "ebike_long": 17798,
+     "ebike_to_45": 150213
+    },
+    {
+     "group": 2,
+     "ebike": 49975,
+     "classic": 17537,
+     "ebike_long": 40189,
+     "ebike_to_45": 49823
+    },
+    {
+     "group": 3,
+     "ebike": 22618,
+     "classic": 6697,
+     "ebike_long": 22285,
+     "ebike_to_45": 22415
+    },
+    {
+     "group": 4,
+     "ebike": 5794,
+     "classic": 1173,
+     "ebike_long": 5346,
+     "ebike_to_45": 5361
+    }
+   ],
+   "after": [
+    {
+     "group": 0,
+     "ebike": 755987,
+     "classic": 590236,
+     "ebike_long": 15887,
+     "ebike_to_45": 755033
+    },
+    {
+     "group": 1,
+     "ebike": 547919,
+     "classic": 234015,
+     "ebike_long": 62765,
+     "ebike_to_45": 547153
+    },
+    {
+     "group": 2,
+     "ebike": 185900,
+     "classic": 65266,
+     "ebike_long": 150301,
+     "ebike_to_45": 185330
+    },
+    {
+     "group": 3,
+     "ebike": 84836,
+     "classic": 25520,
+     "ebike_long": 83667,
+     "ebike_to_45": 84051
+    },
+    {
+     "group": 4,
+     "ebike": 22545,
+     "classic": 4774,
+     "ebike_long": 20754,
+     "ebike_to_45": 20813
+    }
+   ]
+  },
+  "2025": {
+   "before": [
+    {
+     "group": 0,
+     "ebike": 314698,
+     "classic": 184376,
+     "ebike_long": 4070,
+     "ebike_to_45": 314499
+    },
+    {
+     "group": 1,
+     "ebike": 208499,
+     "classic": 64094,
+     "ebike_long": 16406,
+     "ebike_to_45": 208369
+    },
+    {
+     "group": 2,
+     "ebike": 63261,
+     "classic": 16753,
+     "ebike_long": 49204,
+     "ebike_to_45": 63159
+    },
+    {
+     "group": 3,
+     "ebike": 25902,
+     "classic": 6421,
+     "ebike_long": 25619,
+     "ebike_to_45": 25783
+    },
+    {
+     "group": 4,
+     "ebike": 6277,
+     "classic": 1203,
+     "ebike_long": 5877,
+     "ebike_to_45": 5904
+    }
+   ],
+   "after": [
+    {
+     "group": 0,
+     "ebike": 896542,
+     "classic": 529816,
+     "ebike_long": 12783,
+     "ebike_to_45": 895783
+    },
+    {
+     "group": 1,
+     "ebike": 601176,
+     "classic": 187861,
+     "ebike_long": 54005,
+     "ebike_to_45": 600634
+    },
+    {
+     "group": 2,
+     "ebike": 185872,
+     "classic": 49391,
+     "ebike_long": 146238,
+     "ebike_to_45": 185513
+    },
+    {
+     "group": 3,
+     "ebike": 79108,
+     "classic": 19355,
+     "ebike_long": 78172,
+     "ebike_to_45": 78558
+    },
+    {
+     "group": 4,
+     "ebike": 19436,
+     "classic": 3642,
+     "ebike_long": 18095,
+     "ebike_to_45": 18149
+    }
+   ]
+  },
+  "2026": {
+   "before": [
+    {
+     "group": 0,
+     "ebike": 350897,
+     "classic": 182584,
+     "ebike_long": 5118,
+     "ebike_to_45": 350590
+    },
+    {
+     "group": 1,
+     "ebike": 246765,
+     "classic": 72113,
+     "ebike_long": 25648,
+     "ebike_to_45": 246514
+    },
+    {
+     "group": 2,
+     "ebike": 79739,
+     "classic": 20019,
+     "ebike_long": 66873,
+     "ebike_to_45": 79570
+    },
+    {
+     "group": 3,
+     "ebike": 34344,
+     "classic": 7953,
+     "ebike_long": 33999,
+     "ebike_to_45": 34122
+    },
+    {
+     "group": 4,
+     "ebike": 8471,
+     "classic": 1489,
+     "ebike_long": 7737,
+     "ebike_to_45": 7759
+    }
+   ],
+   "after": [
+    {
+     "group": 0,
+     "ebike": 566574,
+     "classic": 276499,
+     "ebike_long": 11927,
+     "ebike_to_45": 565892
+    },
+    {
+     "group": 1,
+     "ebike": 375494,
+     "classic": 111659,
+     "ebike_long": 57053,
+     "ebike_to_45": 374983
+    },
+    {
+     "group": 2,
+     "ebike": 111226,
+     "classic": 28428,
+     "ebike_long": 97425,
+     "ebike_to_45": 110869
+    },
+    {
+     "group": 3,
+     "ebike": 45043,
+     "classic": 10777,
+     "ebike_long": 44375,
+     "ebike_to_45": 44521
+    },
+    {
+     "group": 4,
+     "ebike": 10749,
+     "classic": 1978,
+     "ebike_long": 9489,
+     "ebike_to_45": 9513
+    }
+   ]
+  }
+ }
+}
