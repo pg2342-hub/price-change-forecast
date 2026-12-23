@@ -1,0 +1,672 @@
+{
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input_tokens": 3360,
+  "output_tokens": 5327,
+  "cache_read_input_tokens": 18916,
+  "cache_creation_input_tokens": 9458
+ },
+ "riders": {
+  "summer-000": {
+   "trip_1": {
+    "why": "It's a couple of blocks, so I'd grab whatever bike is there or just walk, and paying extra feels silly.",
+    "ebike_days": {
+     "at_0_50": 36,
+     "at_1_00": 29,
+     "at_2_00": 16,
+     "at_3_50": 8,
+     "at_5_00": 4,
+     "at_7_00": 2,
+     "at_10_00": 1
+    },
+    "otherwise": {
+     "classic": 42,
+     "transit": 1,
+     "car": 1,
+     "stay": 56
+    }
+   },
+   "trip_2": {
+    "why": "It's short and flat, so the e-bike is nice when I'm late but it only saves me a couple of minutes.",
+    "ebike_days": {
+     "at_0_50": 64,
+     "at_1_00": 59,
+     "at_2_00": 46,
+     "at_3_50": 30,
+     "at_5_00": 18,
+     "at_7_00": 9,
+     "at_10_00": 3
+    },
+    "otherwise": {
+     "classic": 58,
+     "transit": 21,
+     "car": 10,
+     "stay": 11
+    }
+   },
+   "trip_3": {
+    "why": "At 2 AM I'm not pedaling a heavy bike over a bridge, so it's an e-bike or an Uber.",
+    "ebike_days": {
+     "at_0_50": 66,
+     "at_1_00": 65,
+     "at_2_00": 61,
+     "at_3_50": 55,
+     "at_5_00": 48,
+     "at_7_00": 38,
+     "at_10_00": 25
+    },
+    "otherwise": {
+     "classic": 7,
+     "transit": 27,
+     "car": 65,
+     "stay": 1
+    }
+   },
+   "trip_4": {
+    "why": "It's late on a weekend and I'm tired, so I either zip home on an e-bike or just call a car.",
+    "ebike_days": {
+     "at_0_50": 58,
+     "at_1_00": 56,
+     "at_2_00": 51,
+     "at_3_50": 44,
+     "at_5_00": 36,
+     "at_7_00": 26,
+     "at_10_00": 15
+    },
+    "otherwise": {
+     "classic": 12,
+     "transit": 29,
+     "car": 57,
+     "stay": 2
+    }
+   },
+   "trip_5": {
+    "why": "That's a long haul with a bridge at rush hour, so if I'm not on an e-bike I'm on the subway.",
+    "ebike_days": {
+     "at_0_50": 52,
+     "at_1_00": 51,
+     "at_2_00": 47,
+     "at_3_50": 41,
+     "at_5_00": 34,
+     "at_7_00": 25,
+     "at_10_00": 14
+    },
+    "otherwise": {
+     "classic": 4,
+     "transit": 74,
+     "car": 21,
+     "stay": 1
+    }
+   },
+   "trip_6": {
+    "why": "It's a quick flat ride on a nice weekend morning, so a regular bike is fine once the fee looks like real money.",
+    "ebike_days": {
+     "at_0_50": 59,
+     "at_1_00": 54,
+     "at_2_00": 41,
+     "at_3_50": 26,
+     "at_5_00": 15,
+     "at_7_00": 7,
+     "at_10_00": 3
+    },
+    "otherwise": {
+     "classic": 57,
+     "transit": 13,
+     "car": 8,
+     "stay": 22
+    }
+   }
+  },
+  "summer-001": {
+   "trip_1": {
+    "why": "It's six minutes or eight on flat streets, so I only grab the e-bike if the fee is pocket change or I'm really late.",
+    "ebike_days": {
+     "at_0_50": 56,
+     "at_1_00": 48,
+     "at_2_00": 31,
+     "at_3_50": 16,
+     "at_5_00": 9,
+     "at_7_00": 4,
+     "at_10_00": 2
+    },
+    "otherwise": {
+     "classic": 68,
+     "transit": 7,
+     "car": 4,
+     "stay": 21
+    }
+   },
+   "trip_2": {
+    "why": "A mile is easy on a regular bike, but I'm usually late and a buck or two to skip the sweat is fine.",
+    "ebike_days": {
+     "at_0_50": 61,
+     "at_1_00": 54,
+     "at_2_00": 38,
+     "at_3_50": 21,
+     "at_5_00": 12,
+     "at_7_00": 5,
+     "at_10_00": 2
+    },
+    "otherwise": {
+     "classic": 67,
+     "transit": 10,
+     "car": 6,
+     "stay": 17
+    }
+   },
+   "trip_3": {
+    "why": "The Bronx has real hills and the buses crawl on weekends, so I want the motor unless the fee gets silly.",
+    "ebike_days": {
+     "at_0_50": 80,
+     "at_1_00": 77,
+     "at_2_00": 69,
+     "at_3_50": 56,
+     "at_5_00": 42,
+     "at_7_00": 25,
+     "at_10_00": 11
+    },
+    "otherwise": {
+     "classic": 32,
+     "transit": 33,
+     "car": 27,
+     "stay": 8
+    }
+   },
+   "trip_4": {
+    "why": "I'm not pedaling a heavy bike over that bridge after work, so it's the e-bike or the train.",
+    "ebike_days": {
+     "at_0_50": 80,
+     "at_1_00": 78,
+     "at_2_00": 71,
+     "at_3_50": 58,
+     "at_5_00": 43,
+     "at_7_00": 26,
+     "at_10_00": 11
+    },
+    "otherwise": {
+     "classic": 13,
+     "transit": 68,
+     "car": 17,
+     "stay": 2
+    }
+   },
+   "trip_5": {
+    "why": "That's a long haul and a classic would run past 45 minutes, so once the fee beats the fare by much I just take the subway.",
+    "ebike_days": {
+     "at_0_50": 60,
+     "at_1_00": 57,
+     "at_2_00": 49,
+     "at_3_50": 37,
+     "at_5_00": 26,
+     "at_7_00": 15,
+     "at_10_00": 7
+    },
+    "otherwise": {
+     "classic": 7,
+     "transit": 76,
+     "car": 15,
+     "stay": 2
+    }
+   },
+   "trip_6": {
+    "why": "It's a short hop with no good train, and I'd pay a little to get there quicker and not work for any little bridge.",
+    "ebike_days": {
+     "at_0_50": 65,
+     "at_1_00": 59,
+     "at_2_00": 44,
+     "at_3_50": 26,
+     "at_5_00": 16,
+     "at_7_00": 8,
+     "at_10_00": 3
+    },
+    "otherwise": {
+     "classic": 63,
+     "transit": 11,
+     "car": 9,
+     "stay": 17
+    }
+   }
+  },
+  "summer-002": {
+   "trip_1": {
+    "why": "It's five flat minutes, so I just grab whatever bike is there and I'm not paying real money for it.",
+    "ebike_days": {
+     "at_0_50": 38,
+     "at_1_00": 27,
+     "at_2_00": 12,
+     "at_3_50": 5,
+     "at_5_00": 2,
+     "at_7_00": 1,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 67,
+     "transit": 3,
+     "car": 1,
+     "stay": 29
+    }
+   },
+   "trip_2": {
+    "why": "It's flat and I've got time, so the free bike is fine unless the e-bike is only a buck or two.",
+    "ebike_days": {
+     "at_0_50": 60,
+     "at_1_00": 51,
+     "at_2_00": 33,
+     "at_3_50": 17,
+     "at_5_00": 8,
+     "at_7_00": 3,
+     "at_10_00": 1
+    },
+    "otherwise": {
+     "classic": 69,
+     "transit": 23,
+     "car": 3,
+     "stay": 5
+    }
+   },
+   "trip_3": {
+    "why": "The train between Queens and Brooklyn is awkward, so I bike it, and I'll pay a little to not show up sweaty and tired.",
+    "ebike_days": {
+     "at_0_50": 71,
+     "at_1_00": 64,
+     "at_2_00": 49,
+     "at_3_50": 31,
+     "at_5_00": 18,
+     "at_7_00": 8,
+     "at_10_00": 3
+    },
+    "otherwise": {
+     "classic": 58,
+     "transit": 34,
+     "car": 5,
+     "stay": 3
+    }
+   },
+   "trip_4": {
+    "why": "I'm not pedaling a heavy bike over that bridge in the morning, so it's the e-bike or the train once the fee passes subway fare.",
+    "ebike_days": {
+     "at_0_50": 80,
+     "at_1_00": 76,
+     "at_2_00": 64,
+     "at_3_50": 44,
+     "at_5_00": 27,
+     "at_7_00": 12,
+     "at_10_00": 4
+    },
+    "otherwise": {
+     "classic": 20,
+     "transit": 75,
+     "car": 4,
+     "stay": 1
+    }
+   },
+   "trip_5": {
+    "why": "That's a long haul with a bridge in it, so if the e-bike costs much more than the subway I'm taking the subway.",
+    "ebike_days": {
+     "at_0_50": 71,
+     "at_1_00": 67,
+     "at_2_00": 56,
+     "at_3_50": 39,
+     "at_5_00": 25,
+     "at_7_00": 13,
+     "at_10_00": 5
+    },
+    "otherwise": {
+     "classic": 7,
+     "transit": 82,
+     "car": 7,
+     "stay": 4
+    }
+   },
+   "trip_6": {
+    "why": "It only saves me three minutes and I left early, so I pedal unless the e-bike is cheap.",
+    "ebike_days": {
+     "at_0_50": 63,
+     "at_1_00": 55,
+     "at_2_00": 37,
+     "at_3_50": 20,
+     "at_5_00": 10,
+     "at_7_00": 4,
+     "at_10_00": 1
+    },
+    "otherwise": {
+     "classic": 65,
+     "transit": 28,
+     "car": 3,
+     "stay": 4
+    }
+   }
+  },
+  "winter-000": {
+   "trip_1": {
+    "why": "It's half a mile, so I just grab a regular bike or walk it.",
+    "ebike_days": {
+     "at_0_50": 14,
+     "at_1_00": 9,
+     "at_2_00": 4,
+     "at_3_50": 2,
+     "at_5_00": 1,
+     "at_7_00": 0,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 68,
+     "transit": 3,
+     "car": 1,
+     "stay": 28
+    }
+   },
+   "trip_2": {
+    "why": "Two minutes faster isn't worth paying for when the regular bike is free.",
+    "ebike_days": {
+     "at_0_50": 20,
+     "at_1_00": 14,
+     "at_2_00": 7,
+     "at_3_50": 3,
+     "at_5_00": 2,
+     "at_7_00": 1,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 74,
+     "transit": 10,
+     "car": 1,
+     "stay": 15
+    }
+   },
+   "trip_3": {
+    "why": "After work I'm tired and it's cold, but I can still pedal a mile and a half for nothing.",
+    "ebike_days": {
+     "at_0_50": 32,
+     "at_1_00": 25,
+     "at_2_00": 14,
+     "at_3_50": 6,
+     "at_5_00": 3,
+     "at_7_00": 1,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 70,
+     "transit": 22,
+     "car": 2,
+     "stay": 6
+    }
+   },
+   "trip_4": {
+    "why": "It's a long cold ride, so if the e-bike costs more than the train I pedal or take the subway.",
+    "ebike_days": {
+     "at_0_50": 45,
+     "at_1_00": 38,
+     "at_2_00": 25,
+     "at_3_50": 12,
+     "at_5_00": 6,
+     "at_7_00": 2,
+     "at_10_00": 1
+    },
+    "otherwise": {
+     "classic": 46,
+     "transit": 44,
+     "car": 2,
+     "stay": 8
+    }
+   },
+   "trip_5": {
+    "why": "The bridge in the cold makes me want the motor, but the train home is only three dollars.",
+    "ebike_days": {
+     "at_0_50": 56,
+     "at_1_00": 50,
+     "at_2_00": 36,
+     "at_3_50": 20,
+     "at_5_00": 11,
+     "at_7_00": 4,
+     "at_10_00": 1
+    },
+    "otherwise": {
+     "classic": 38,
+     "transit": 57,
+     "car": 2,
+     "stay": 3
+    }
+   },
+   "trip_6": {
+    "why": "I leave early enough for work that the regular bike gets me there fine.",
+    "ebike_days": {
+     "at_0_50": 22,
+     "at_1_00": 16,
+     "at_2_00": 8,
+     "at_3_50": 4,
+     "at_5_00": 2,
+     "at_7_00": 1,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 77,
+     "transit": 11,
+     "car": 1,
+     "stay": 11
+    }
+   }
+  },
+  "winter-001": {
+   "trip_1": {
+    "why": "It's only a few blocks, so I grab a free classic or just walk it if it's nasty out.",
+    "ebike_days": {
+     "at_0_50": 26,
+     "at_1_00": 19,
+     "at_2_00": 9,
+     "at_3_50": 3,
+     "at_5_00": 1,
+     "at_7_00": 0,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 54,
+     "transit": 6,
+     "car": 1,
+     "stay": 39
+    }
+   },
+   "trip_2": {
+    "why": "It's short and flat enough that paying extra to save two minutes feels silly.",
+    "ebike_days": {
+     "at_0_50": 32,
+     "at_1_00": 25,
+     "at_2_00": 13,
+     "at_3_50": 5,
+     "at_5_00": 2,
+     "at_7_00": 1,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 57,
+     "transit": 14,
+     "car": 2,
+     "stay": 27
+    }
+   },
+   "trip_3": {
+    "why": "I'm not in a rush, so the free bike is fine, and if it's freezing I take the train.",
+    "ebike_days": {
+     "at_0_50": 43,
+     "at_1_00": 36,
+     "at_2_00": 22,
+     "at_3_50": 10,
+     "at_5_00": 4,
+     "at_7_00": 2,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 48,
+     "transit": 42,
+     "car": 3,
+     "stay": 7
+    }
+   },
+   "trip_4": {
+    "why": "Four miles in the cold is a long pedal, so once the e-bike costs more than the subway I just take the subway.",
+    "ebike_days": {
+     "at_0_50": 49,
+     "at_1_00": 43,
+     "at_2_00": 30,
+     "at_3_50": 15,
+     "at_5_00": 7,
+     "at_7_00": 3,
+     "at_10_00": 1
+    },
+    "otherwise": {
+     "classic": 27,
+     "transit": 66,
+     "car": 4,
+     "stay": 3
+    }
+   },
+   "trip_5": {
+    "why": "I'm not pedaling a heavy bike over that bridge in winter, so it's an e-bike if it's cheap or else the train.",
+    "ebike_days": {
+     "at_0_50": 50,
+     "at_1_00": 45,
+     "at_2_00": 34,
+     "at_3_50": 19,
+     "at_5_00": 10,
+     "at_7_00": 4,
+     "at_10_00": 1
+    },
+    "otherwise": {
+     "classic": 8,
+     "transit": 87,
+     "car": 3,
+     "stay": 2
+    }
+   },
+   "trip_6": {
+    "why": "I leave early enough that a ten-minute free ride gets me to work just fine.",
+    "ebike_days": {
+     "at_0_50": 34,
+     "at_1_00": 27,
+     "at_2_00": 14,
+     "at_3_50": 6,
+     "at_5_00": 2,
+     "at_7_00": 1,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 58,
+     "transit": 19,
+     "car": 1,
+     "stay": 22
+    }
+   }
+  },
+  "winter-002": {
+   "trip_1": {
+    "why": "It's a mile and I like pedaling, so I'm not paying to save two minutes; if it's nasty out I just walk or take the train.",
+    "ebike_days": {
+     "at_0_50": 10,
+     "at_1_00": 6,
+     "at_2_00": 3,
+     "at_3_50": 1,
+     "at_5_00": 1,
+     "at_7_00": 0,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 64,
+     "transit": 13,
+     "car": 1,
+     "stay": 22
+    }
+   },
+   "trip_2": {
+    "why": "Seventeen minutes of pedaling is my workout and it's free, and on a wet dark evening I'd take the train or bus.",
+    "ebike_days": {
+     "at_0_50": 21,
+     "at_1_00": 15,
+     "at_2_00": 8,
+     "at_3_50": 4,
+     "at_5_00": 2,
+     "at_7_00": 1,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 62,
+     "transit": 29,
+     "car": 2,
+     "stay": 7
+    }
+   },
+   "trip_3": {
+    "why": "The bridge climb is the fun part for me, and if it's freezing or wet up there the subway is three bucks.",
+    "ebike_days": {
+     "at_0_50": 28,
+     "at_1_00": 21,
+     "at_2_00": 12,
+     "at_3_50": 5,
+     "at_5_00": 3,
+     "at_7_00": 1,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 55,
+     "transit": 39,
+     "car": 1,
+     "stay": 5
+    }
+   },
+   "trip_4": {
+    "why": "I've got time at midday so I'll pedal it for free, but half an hour in the cold makes the subway tempting.",
+    "ebike_days": {
+     "at_0_50": 26,
+     "at_1_00": 20,
+     "at_2_00": 11,
+     "at_3_50": 4,
+     "at_5_00": 2,
+     "at_7_00": 1,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 48,
+     "transit": 45,
+     "car": 1,
+     "stay": 6
+    }
+   },
+   "trip_5": {
+    "why": "On a classic I'd go past 45 minutes unless I swap bikes, and that's a long cold ride, so mostly it's the train.",
+    "ebike_days": {
+     "at_0_50": 32,
+     "at_1_00": 26,
+     "at_2_00": 16,
+     "at_3_50": 7,
+     "at_5_00": 3,
+     "at_7_00": 1,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 26,
+     "transit": 62,
+     "car": 2,
+     "stay": 10
+    }
+   },
+   "trip_6": {
+    "why": "It's under a mile and I left early, so I grab a classic or just walk it.",
+    "ebike_days": {
+     "at_0_50": 9,
+     "at_1_00": 6,
+     "at_2_00": 2,
+     "at_3_50": 1,
+     "at_5_00": 0,
+     "at_7_00": 0,
+     "at_10_00": 0
+    },
+    "otherwise": {
+     "classic": 62,
+     "transit": 11,
+     "car": 0,
+     "stay": 27
+    }
+   }
+  }
+ },
+ "cost_usd": 0.1
+}
