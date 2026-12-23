@@ -1,4 +1,7 @@
+import hashlib
 import json
+import math
+import sys
 from pathlib import Path
 
 import pytest
@@ -93,18 +96,38 @@ def test_forecast_sits_inside_its_range():
         assert FORECAST["low"][k] < FORECAST["forecast"][k] < FORECAST["high"][k]
 
 
-def test_scoring_a_perfect_forecast_is_a_hit():
+def scored(before, after, **kw):
     pytest.importorskip("duckdb")
     pytest.importorskip("shapely")
-    import sys
-
     sys.path.insert(0, str(ROOT / "scripts"))
     from score import score
 
-    before = OBSERVED["january"]["2026"]["before"]
-    after = OBSERVED["january"]["2026"]["after"]
-    out = score(FORECAST, before, after)
-    normal = FORECAST["normal_january"]
-    assert out["gap"]["real_change_less_normal"] == pytest.approx(
-        normal["2026"]["gap"] - normal["average"]["gap"], abs=2e-5
-    )
+    return score(FORECAST, before, after, **kw)
+
+
+def test_a_quiet_january_scores_as_no_change():
+    w = OBSERVED["january"]["2026"]
+    out = scored(w["before"], w["after"], leave_out="2026")["gap"]
+    assert out["closest"] == ["no_change"]
+    assert not out["inside_range"]
+
+
+def test_a_january_that_matches_the_forecast_wins_and_the_gap_decides():
+    w = OBSERVED["january"]["2026"]
+    usual = FORECAST["normal_january"]
+    push = FORECAST["forecast"]["gap_change"] + usual["average"]["gap"] - usual["2026"]["gap"]
+    after = [
+        dict(r, classic=r["classic"] * math.exp(-push) if r["group"] in m.LONG else r["classic"])
+        for r in w["after"]
+    ]
+    out = scored(w["before"], after)
+    assert out["gap"]["miss"]["forecast"] == pytest.approx(0, abs=1e-4)
+    assert out["gap"]["closest"] == ["forecast"]
+    assert out["gap"]["decides_the_winner"]
+    assert not out["long_share"]["decides_the_winner"]
+
+
+def test_nothing_locked_has_changed():
+    lock = json.loads((ROOT / "results/LOCK.json").read_text())
+    for name, digest in lock["sha256"].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name

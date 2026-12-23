@@ -68,8 +68,12 @@ def result(winter: m.Market, real: dict, strength: float) -> dict:
     }
 
 
-def elasticity_line(winter: m.Market, real: dict, july: float) -> dict:
-    """The rule of thumb: the July response per 1% of price, applied to every trip's price cut."""
+def elasticity_line(winter: m.Market, real: dict, july: float, new_riders: bool) -> dict:
+    """The rule of thumb: the July response per 1% of price, applied to every trip's price cut.
+
+    July 2024 shows e-bike rides per classic ride, not where a rider would otherwise go. So there are two
+    versions: every extra e-bike ride replaces a classic ride, or every one is new to the bike share.
+    """
     e = july / math.log(SCHEDULES["july_2024"].rate / SCHEDULES["early_2024"].rate)
     base, new = SCHEDULES["2026"], SCHEDULES["2027"]
     before, after = {}, {}
@@ -84,6 +88,9 @@ def elasticity_line(winter: m.Market, real: dict, july: float) -> dict:
         now = math.fsum(moved) / len(moved)
         before[g] = {"ebike": r["ebike"], "classic": r["classic"]}
         after[g] = {"ebike": total * now, "classic": total * (1 - now)}
+        if new_riders:
+            grow = r["classic"] / after[g]["classic"]
+            after[g] = {k: v * grow for k, v in after[g].items()}
     return {
         "elasticity": e,
         "long_share_change": m.long_share(after, real) - m.long_share(before, real),
@@ -131,6 +138,7 @@ def build() -> dict:
     edge = DRAWS // 20
     out = {
         "price_change": "2027-01-19",
+        "primary_measure": "gap_change",
         "scored_on": "2027-01-19 to 2027-02-28, against 2027-01-05 to 2027-01-18",
         "model": saved["model"],
         "riders": {"summer": len({c.rider for c in s}), "winter": len(names)},
@@ -149,7 +157,8 @@ def build() -> dict:
         },
         "rules_of_thumb": {
             "no_change": {"long_share_change": 0.0, "gap_change": 0.0},
-            "same_response_per_percent": elasticity_line(winter, real, july["net"]),
+            "same_response_from_classic": elasticity_line(winter, real, july["net"], False),
+            "same_response_new_riders": elasticity_line(winter, real, july["net"], True),
         },
     }
     return tidy(out)

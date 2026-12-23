@@ -1,0 +1,18 @@
+{
+ "date": "December 23, 2026",
+ "release": "https://github.com/pg2342-hub/price-change-forecast/releases/tag/forecast-lock",
+ "sha256": {
+  "results/forecast.json": "a3d60686cfd74fbc97f92603f5fd50684eff41133817c0f05214f8b3011879ea",
+  "results/answers.json": "ec53e2ce8ad9fae7205eded452eab63b77265ca51ca6d58938f3d203dcfe2f8e",
+  "data/trips.json": "e67a7540a46af3153361343980ae446fdb300e5999d10e5500a2b7eb10499d6e",
+  "data/observed.json": "4774135680fa972a1e80d981e26fa32f112211edb8488a5c0dd0f19493ea8d54",
+  "data/normal_swing.json": "48f436800038d129c45d2b59675f02c236476833eaf035a9064f56efaa9242dd",
+  "forecast/ask.py": "338d14e6c47e57ffce850c9eba71db848f38495ed613f2c2aaab5af522f4c027",
+  "forecast/people.py": "c46b1e5603a65e901e261f9ac800000cb0142eff6a781f58b5af415cfa837587",
+  "forecast/model.py": "51b5f1d348e781b5c350a5d22a7ed6917ce438942e5fc306a1f5bd5bbf115e4a",
+  "forecast/prices.py": "6a2e38a61584381024cf6360657e9cd01f1a8a5e2b5c4319c16c27e0c19bf9bf",
+  "scripts/make_forecast.py": "302170be36ad17bca469a9fea09f424b9c5c79877ee909da8be56c216d86ca4c",
+  "scripts/prepare_trips.py": "e2fae44128c66b404434e69a7f0c45fcd0129baf21e78543ed4e621870727fed",
+  "scripts/score.py": "e4448be2f5d7aea45f3361fb3a98255c03a132e2c12dfd03bf701db9b6d66e12"
+ }
+}

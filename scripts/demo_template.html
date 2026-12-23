@@ -69,30 +69,34 @@ h2{scroll-margin-top:20px}
  <h2 id="forecast">The locked forecast</h2>
  <p>On January 19, 2027, New York City's Citi Bike caps member e-bike rides of 45 minutes or less at $3.65. Until then the cap is $5.40 and covers only rides that enter or leave Manhattan. The cap starts to matter at 13.5 minutes, so the forecast is about rides longer than that.</p>
  <div class="fig">__CHART__</div>
- <p>The tuned riders take __LONG__ more e-bike rides on trips over 13.5 minutes (range __LONG_LO__ to __LONG_HI__). Of the trips that move to an e-bike, __FROM_TRANSIT__ of 100 come from the subway or bus and __FROM_CLASSIC__ from a classic bike. On those longer trips, e-bike rides per classic ride rise __GAP__ against short trips, which the cap does not touch (range __GAP_LO__ to __GAP_HI__).</p>
+ <p>The forecast is __GAP__ more e-bike rides per classic ride on the longer trips, measured against short trips the cap does not touch (range __GAP_LO__ to __GAP_HI__). That is the number that gets scored. In the simulation it comes from __LONG__ more e-bike rides on longer trips. Of every 100 that move, __FROM_TRANSIT__ come from the subway or bus and __FROM_CLASSIC__ from a classic bike, but the public files can't confirm that split.</p>
+ <p>The range covers one typical swing in the July 2024 reading behind it. A result outside it would not be rare.</p>
  __LOCK__
 
  <h2 id="tune">Tuned once, on a real price rise</h2>
  <p>In July 2024 the member fee went from 20 to 24 cents a minute. The simulated riders were asked about real trips from the weeks before, and their answers were compared with what members did, less the same dates in 2023.</p>
  <div class="fig">__JULY__</div>
- <p>As first answered, the riders reacted about twice as hard as real members. One number, a strength of __STRENGTH__, scales their price response so it matches July 2024. The same number then goes into the January forecast. The reading it rests on is noisy: on ordinary dates with no price change, it moves by about __SWING__ either way, and the forecast range carries that through.</p>
+ <p>As first answered, the riders moved away from e-bikes about twice as hard as real members. One number, a strength of __STRENGTH__, scales their price response so it matches July 2024. The same number then goes into the January forecast. The reading it rests on is noisy: on ordinary dates with no price change, it moves by about __SWING__ either way, and the forecast range carries that through.</p>
 
  <h2 id="wrong">What could make it wrong</h2>
  <ul>
  <li>The people are invented. The trips are real, but the public files say nothing about who rode, so ages, incomes and habits are assumptions.</li>
  <li>One past price rise sets the strength, and a cut may not mirror a rise.</li>
  <li>The riders assume both kinds of bike are at the dock. If more people want e-bikes than there are e-bikes, real rides will rise less.</li>
- <li>Members on the reduced fare pay a lower rate and are not separated in the public files. The monthly free e-bike minutes end the same day.</li>
+ <li>Members on the reduced fare pay a lower rate and are not separated in the public files. The free e-bike minutes members get also end the same day.</li>
+ <li>Trips are grouped by how long they usually take. About 3 in 10 real e-bike rides over 13.5 minutes were on trips that usually take less, and the simulation gives those no response.</li>
+ <li>The rider prompts name New York City but not the operator, the year or the planned price. Claude may still know about the 2024 rise. It cannot know what happens after January 19.</li>
  <li>A heavy snowstorm changes which trips people make. Comparing longer trips with short ones in the same weeks removes some of that, not all.</li>
  </ul>
 
  <h2 id="score">How it gets scored</h2>
- <p>The trip files for January and February 2027 should be public by about mid March. The scoring script compares January 19 to February 28 with January 5 to 18, takes away the usual change between those dates, and reports the miss for the forecast, for "nothing changes", and for a rule of thumb that applies the July 2024 response per 1% of price to every trip. The result goes here whichever one is closest.</p>
- <p>A rehearsal on 2026, when no price changed on January 19, picked "nothing changes", as it should.</p>
+ <p>The trip files for January and February 2027 should be public by about mid March. The scoring script compares January 19 to February 28 with January 5 to 18 and takes away the average change between those dates in 2024, 2025 and 2026. The smallest miss wins, out of the forecast, "nothing changes" and a rule of thumb that applies the July 2024 response per 1% of price to every trip (__THUMB__). Guesses that miss by nearly the same amount share the win.</p>
+ <p>There is no score if the cap starts on another date or at another price, if the per-minute rate changes the same day, or if more than a week of data is missing. Otherwise the result goes here, whichever guess is closest.</p>
+ <p>In a rehearsal on 2026, when no price changed on January 19, the script compared it with 2024 and 2025 and picked "nothing changes".</p>
 </div>
 <aside class="side" aria-label="About this build">
  <nav aria-label="On this page"><a href="#forecast">The locked forecast</a><a href="#tune">Tuned on a real price rise</a><a href="#wrong">What could make it wrong</a><a href="#score">How it gets scored</a></nav>
- <div><h3>Data</h3><p>Trips are real, from Citi Bike's public trip files. The 320 riders are invented and answered by Claude (Opus 5.6) for __COST__ in total. They were never told the city's plan, the date or the operator. Not affiliated with Citi Bike or the city.</p></div>
+ <div><h3>Data</h3><p>Trips are real, from Citi Bike's public trip files. The 320 riders are invented and answered by Claude (Opus 5.6) for __COST__ in total. Not affiliated with Citi Bike or the city.</p></div>
  <div><h3>Reading the squares</h3><p>Each square is one rider's pick for one trip of that length. The totals above weigh riders to match how often real members took each kind of trip.</p></div>
  <div><h3>Run it yourself</h3><p>Python 3.11 or later, no packages.</p><pre>python3 scripts/make_forecast.py --check</pre></div>
  <div><a class="pill" href="https://github.com/pg2342-hub/price-change-forecast">Code on GitHub</a></div>

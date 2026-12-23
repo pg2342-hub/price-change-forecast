@@ -87,45 +87,45 @@ def page_data() -> dict:
     }
 
 
-def points(x: float) -> str:
-    return f"{x * 100:+.1f}".replace("-", "\u2212")
-
-
 def percent(x: float) -> str:
     return f"{x * 100:.0f}%"
 
 
+def rise(x: float) -> str:
+    v = round((math.exp(x) - 1) * 100)
+    return f"{v:+d}%".replace("-", "\u2212")
+
+
 def chart(f: dict, wide: bool) -> str:
-    """Every guess and every ordinary January on one scale, with room for the real result."""
-    normal = f["normal_january"]
-    usual = normal["average"]["long_share"]
-    key = "long_share_change"
-    thumb = f["rules_of_thumb"]["same_response_per_percent"][key]
+    """The deciding measure: every guess, and how far ordinary Januaries stray, on one scale."""
+    normal, key = f["normal_january"], "gap_change"
+    thumb = f["rules_of_thumb"]["same_response_from_classic"][key]
+    guess, low, high = (f[k][key] for k in ("forecast", "low", "high"))
     w, left, right, step = (720, 212, 24, 52) if wide else (340, 14, 22, 62)
-    top, lo, hi = 62, 0.0, 0.032
+    top, lo, hi = 62, -0.15, 0.65
 
     def x(v: float) -> float:
-        return round(left + (v - lo) / (hi - lo) * (w - left - right), 1)
+        """Place a change in log terms on a percent scale."""
+        return round(left + (math.exp(v) - 1 - lo) / (hi - lo) * (w - left - right), 1)
 
-    rows = ["Januaries with no change", "Rule of thumb", "Simulated riders", "What happened"]
+    rows = ["Nothing changes", "Rule of thumb", "Simulated riders", "What happened"]
     h = top + step * len(rows) + 26
     p = [
         (
             f'<svg class="{"wide" if wide else "narrow"}" viewBox="0 0 {w} {h}" role="img" '
-            f'aria-label="Forecast rise of {points(usual + f["forecast"][key])} points, against '
-            f'{points(usual)} in an ordinary January">'
+            f'aria-label="Forecast rise of {rise(guess)}, range {rise(low)} to {rise(high)}">'
         )
     ]
-    title = ["Rise in the share of member e-bike rides over 13.5 minutes, after January 19"]
+    title = ["E-bike rides per classic ride on trips over 13.5 minutes, change against trips under 7"]
     if not wide:
-        title = ["Rise in the share of member e-bike rides", "over 13.5 minutes, after January 19"]
+        title = ["E-bike rides per classic ride, trips over", "13.5 minutes against trips under 7"]
     p += [f'<text x="{0 if wide else left}" y="{16 + 18 * i}">{t}</text>' for i, t in enumerate(title)]
     bottom = top + step * len(rows)
-    for tick in (0, 0.01, 0.02, 0.03):
+    for tick in (0, 20, 40, 60):
+        at = x(math.log(1 + tick / 100))
         p.append(
-            f'<line x1="{x(tick)}" x2="{x(tick)}" y1="{top - 6}" y2="{bottom}" stroke="var(--rule)"/>'
-            f'<text class="m" x="{x(tick)}" y="{bottom + 18}" text-anchor="middle">'
-            f"{'0' if tick == 0 else f'+{tick * 100:.0f}'}{' points' if tick == 0.03 and wide else ''}</text>"
+            f'<line x1="{at}" x2="{at}" y1="{top - 6}" y2="{bottom}" stroke="var(--rule)"/>'
+            f'<text class="m" x="{at}" y="{bottom + 18}" text-anchor="middle">{f"+{tick}%" if tick else 0}</text>'
         )
     for i, name in enumerate(rows):
         y = top + step * i + (step / 2 if wide else step / 2 + 10)
@@ -137,28 +137,27 @@ def chart(f: dict, wide: bool) -> str:
         if i == 0:
             for yr in ("2024", "2025", "2026"):
                 p.append(
-                    f'<circle cx="{x(normal[yr]["long_share"])}" cy="{y}" r="6" fill="var(--paper)" '
-                    f'stroke="var(--ink)" stroke-width="1.5"><title>{yr}</title></circle>'
+                    f'<circle cx="{x(normal[yr]["gap"] - normal["average"]["gap"])}" cy="{y}" r="6" '
+                    f'fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"><title>{yr}</title></circle>'
                 )
-            p.append(f'<text class="m" x="{x(0.0125)}" y="{y + 5}">average {points(usual)}</text>')
+            p.append(f'<text class="m" x="{x(0.09)}" y="{y + 5}">2024, 2025, 2026</text>')
         elif i == 1:
             p.append(
-                f'<circle cx="{x(usual + thumb)}" cy="{y}" r="6" fill="var(--ink)"/>'
-                f'<text class="m" x="{x(0.0125)}" y="{y + 5}">{points(usual + thumb)}</text>'
+                f'<circle cx="{x(thumb)}" cy="{y}" r="6" fill="var(--ink)"/>'
+                f'<text class="m" x="{x(thumb) + 14}" y="{y + 5}">{rise(thumb)}</text>'
             )
         elif i == 2:
-            a, b = x(usual + f["low"][key]), x(usual + f["high"][key])
-            c = x(usual + f["forecast"][key])
             p.append(
-                f'<rect x="{a}" y="{y - 10}" width="{round(b - a, 1)}" height="20" rx="10" '
-                f'fill="var(--green-wash)" stroke="var(--green)"/><circle cx="{c}" cy="{y}" r="7" '
-                f'fill="var(--green)"/><text class="big" x="{c}" y="{y - 16}" text-anchor="middle">'
-                f"{points(usual + f['forecast'][key])}</text>"
+                f'<rect x="{x(low)}" y="{y - 10}" width="{round(x(high) - x(low), 1)}" height="20" rx="10" '
+                f'fill="var(--green-wash)" stroke="var(--green)"/><circle cx="{x(guess)}" cy="{y}" r="7" '
+                f'fill="var(--green)"/><text class="big" x="{x(guess)}" y="{y - 16}" text-anchor="middle">'
+                f"{rise(guess)}</text>"
             )
         else:
+            mid = x(0) + (w - right - x(0)) / 2 + (0 if wide else 30)
             p.append(
-                f'<line x1="{x(0)}" x2="{x(hi)}" y1="{y}" y2="{y}" stroke="var(--ink-2)" '
-                f'stroke-dasharray="2 5"/><text class="m" x="{x(0.0165 if wide else 0.0225)}" y="{y - 8}" '
+                f'<line x1="{x(-0.12)}" x2="{w - right}" y1="{y}" y2="{y}" stroke="var(--ink-2)" '
+                f'stroke-dasharray="2 5"/><text class="m" x="{mid:.0f}" y="{y - 8}" '
                 f'text-anchor="middle">known around March 2027</text>'
             )
     return "".join(p) + "</svg>"
@@ -205,7 +204,7 @@ def lock_note() -> str:
     return (
         f'<p class="lock">Locked {lock["date"]}, before the change. '
         f'<a href="{lock["release"]}">Release on GitHub</a>. '
-        f"SHA-256 of results/forecast.json: {lock['forecast_sha256']}</p>"
+        f"SHA-256 of the forecast: {lock['sha256']['results/forecast.json']}</p>"
     )
 
 
@@ -225,6 +224,7 @@ def build() -> str:
         "__GAP__": percent(math.exp(fc["gap_change"]) - 1),
         "__GAP_LO__": percent(math.exp(low["gap_change"]) - 1),
         "__GAP_HI__": percent(math.exp(high["gap_change"]) - 1),
+        "__THUMB__": percent(math.exp(f["rules_of_thumb"]["same_response_from_classic"]["gap_change"]) - 1),
         "__STRENGTH__": f"{fc['strength']:.2f}",
         "__SWING__": f"{(math.exp(f['july_2024']['margin']) - 1) * 100:.0f}%",
         "__COST__": f"${f['cost_usd']:.2f}",
