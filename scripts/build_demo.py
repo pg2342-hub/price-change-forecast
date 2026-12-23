@@ -203,7 +203,7 @@ def lock_note() -> str:
     lock = json.loads(path.read_text())
     return (
         f'<p class="lock">Locked {lock["date"]}, before the change. '
-        f'<a href="{lock["release"]}">Release on GitHub</a>. '
+        f'<a href="{lock["link"]}">Commit on GitHub</a>. '
         f"SHA-256 of the forecast: {lock['sha256']['results/forecast.json']}</p>"
     )
 

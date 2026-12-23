@@ -1,6 +1,7 @@
 {
  "date": "December 23, 2026",
- "release": "https://github.com/pg2342-hub/price-change-forecast/releases/tag/forecast-lock",
+ "commit": "def9464b6b0f9c126381e2179daa65fc4cd6729b",
+ "link": "https://github.com/pg2342-hub/price-change-forecast/commit/def9464b6b0f9c126381e2179daa65fc4cd6729b",
  "sha256": {
   "results/forecast.json": "a3d60686cfd74fbc97f92603f5fd50684eff41133817c0f05214f8b3011879ea",
   "results/answers.json": "ec53e2ce8ad9fae7205eded452eab63b77265ca51ca6d58938f3d203dcfe2f8e",
